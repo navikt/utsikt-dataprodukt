@@ -1,8 +1,8 @@
 import flyte
 
-from default_image import default_image
+from task_environments.default_image import default_image
 from task_environments.service_accounts import ServiceAccounts
-from secrets import Secret
+from task_environments.secrets import Secret
 
 image_name = "python_bq_image"
 requirements_path = "requirements/requirements_python.txt"

@@ -1,8 +1,8 @@
 import flyte
 
 from task_environments.service_accounts import ServiceAccounts
-from secrets import Secret
-from default_image import default_image
+from task_environments.secrets import Secret
+from task_environments.default_image import default_image
 
 
 environment_name = "dbt_reskontro_environment"
