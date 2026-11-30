@@ -2,7 +2,7 @@ import flyte
 
 from pathlib import Path
 
-from service_accounts import ServiceAccounts
+from task_environments.service_accounts import ServiceAccounts
 
 environment_name = "dbt_venteregister_environment"
 service_account = ServiceAccounts.DBT_SA

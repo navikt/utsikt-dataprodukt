@@ -1,7 +1,7 @@
 import flyte
 
 from default_image import default_image
-from service_accounts import ServiceAccounts
+from task_environments.service_accounts import ServiceAccounts
 from secrets import Secret
 
 image_name = "python_bq_image"

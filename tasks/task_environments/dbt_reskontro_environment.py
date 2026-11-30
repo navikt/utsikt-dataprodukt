@@ -1,6 +1,6 @@
 import flyte
 
-from service_accounts import ServiceAccounts
+from task_environments.service_accounts import ServiceAccounts
 from secrets import Secret
 from default_image import default_image
 
