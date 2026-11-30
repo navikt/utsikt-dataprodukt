@@ -1,4 +1,4 @@
---agg_beregnet_belop_per_ytelse_kilde_dag
+--agg_beregnet_belop_per_ytelse_kilde_maned
 with
 
 ref_fak_stoppnivaer as (
@@ -34,9 +34,9 @@ group_beregning_belop_dag as (
         oppdrag_id,
         fagomrade_kode,
         sum(belop_brutto) as belop_brutto,
-        date(lastet_tid_kilde) as lastet_dato_kilde
+        cast(date_trunc(lastet_tid_kilde, month) as date) as maned_dato
     from ref_fak_stoppnivaer
-    group by beregning_id, oppdrag_id, fagomrade_kode, date(lastet_tid_kilde)
+    group by beregning_id, oppdrag_id, fagomrade_kode, maned_dato
 ),
 
 join_ytelse as (
@@ -44,7 +44,7 @@ join_ytelse as (
         group_beregning_belop_dag.beregning_id,
         group_beregning_belop_dag.oppdrag_id,
         group_beregning_belop_dag.belop_brutto,
-        group_beregning_belop_dag.lastet_dato_kilde,
+        group_beregning_belop_dag.maned_dato,
         ref_int_fagomrader_med_tilhorende_faggrupper.ytelse
     from group_beregning_belop_dag
     left join
@@ -57,7 +57,7 @@ join_kildesystem as (
         join_ytelse.beregning_id,
         join_ytelse.oppdrag_id,
         join_ytelse.belop_brutto,
-        join_ytelse.lastet_dato_kilde,
+        join_ytelse.maned_dato,
         join_ytelse.ytelse,
         coalesce(ref_fak_oppdrag_kilde.kildesystem, 'Oppdragssystemet') as kildesystem
     from join_ytelse
@@ -70,18 +70,18 @@ count_beregninger as (
     select
         ytelse,
         kildesystem,
-        lastet_dato_kilde,
+        maned_dato,
         sum(belop_brutto) as belop_brutto,
         count(beregning_id) as antall_beregninger
     from join_kildesystem
-    group by ytelse, kildesystem, lastet_dato_kilde
+    group by ytelse, kildesystem, maned_dato
 ),
 
 final as (
     select
         ytelse,
         kildesystem,
-        lastet_dato_kilde,
+        maned_dato,
         belop_brutto,
         antall_beregninger
     from count_beregninger

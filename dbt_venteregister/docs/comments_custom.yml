@@ -20,7 +20,7 @@ custom_table_descriptions:
             agg_beregninger_per_ytelse_enhet_dag: 'Antall beregninger gruppert på fagområde, ytelse, enhet behandler og dag',
             agg_manuelle_beregninger_per_maned: 'Antall og andel manuelle beregninger per måned.',
             agg_oppdrag_per_ytelse_kilde_dag: 'Antall oppdrag per ytelse, kildesystem og dag. Ytelse hentes fra kobling mellom fagområde og ytelse. Kildesystem hentes fra oppdrag_id i stoppnivå.',
-            agg_beregnet_belop_per_ytelse_kilde_dag: 'Beregnet beløp per ytelse, kildesystem og dag. Ytelse hentes fra kobling mellom fagområde og ytelse. Kildesystem hentes fra oppdrag_id i stoppnivå.',
+            agg_beregnet_belop_per_ytelse_kilde_maned: 'Beregnet beløp per ytelse, kildesystem og måned. Ytelse hentes fra kobling mellom fagområde og ytelse. Kildesystem hentes fra oppdrag_id i stoppnivå.',
         },
 
 custom_column_comments:
