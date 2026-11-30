@@ -34,14 +34,14 @@ lage_primary_key as (
         oppdrag_id,
         kildesystem,
         lastet_tid_kilde,
-        sha256(concat(oppdrag_id)) as pk_oppdrag,
+        sha256(concat(oppdrag_id)) as fk_oppdrag,
         current_timestamp() as lastet_tid
     from ref_stg_db2os__oppdrag_kilde
 ),
 
 final as (
     select
-        pk_oppdrag,
+        fk_oppdrag,
         oppdrag_id,
         kildesystem,
         lastet_tid_kilde,

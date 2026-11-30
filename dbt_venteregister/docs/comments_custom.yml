@@ -45,6 +45,7 @@ custom_column_comments:
             pk_stoppstatus: 'Primærnøkkel for stoppstatus. Hash av beregning_id, stoppniva_id og lastet_tid_kilde',
             pk_stoppnivaer_detaljer: 'Primærnøkkel for stoppnivaer_detaljer. Hash av beregning_id, stoppniva_id, linjenr',
             pk_oppdrag : 'Primærnøkkel for oppdrag. Hash av oppdrag_id',
+            fk_oppdrag : 'Fremmednøkkel til oppdrag.',
             oppdrag_id: 'Identifikator på utbetalingsoppdraget, unik identifikator som Oppdragssystemet oppretter når man mottar ett vedtak til utbetaling fra fagsystem.',
             periode_fom_dato: 'Startdatoen stoppnivået gjelder for. Sammen med dato_periode_tom utgjør dette perioden stoppnivået gjelder for.',
             periode_tom_dato: 'Sluttdatoen stoppnivået gjelder for. Sammen med dato_periode_fom utgjør dette perioden stoppnivået gjelder for.',
