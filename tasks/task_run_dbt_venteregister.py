@@ -24,7 +24,7 @@ def dbt_source_freshness() -> None:
 )
 def dbt_run_stoppstatus_snapshot() -> None:
     counter = 0
-    limit = 2
+    limit = 9
 
     dbt_functions.dbt_run_int_model()
     more_rows = dbt_functions.dbt_test_if_more_rows()
