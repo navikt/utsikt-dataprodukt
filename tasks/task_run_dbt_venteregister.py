@@ -35,9 +35,9 @@ def dbt_run_stoppstatus_snapshot() -> None:
         more_rows = dbt_functions.dbt_test_if_more_rows()
         counter += 1
 
-        if more_rows and counter > limit:
-            error_message = "Det er fortsatt rader igjen - sjekk duplikat tidspkt_reg. Vurder å kjøre skriptet"
-            raise dbt_functions.DuplicatedRowsException(error_message)
+    if more_rows:
+        error_message = "Det er fortsatt rader igjen - sjekk duplikat tidspkt_reg. Vurder å kjøre skriptet"
+        raise dbt_functions.DuplicatedRowsException(error_message)
 
 
 @flyte_task(
