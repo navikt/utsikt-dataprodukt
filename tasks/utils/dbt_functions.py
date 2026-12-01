@@ -4,7 +4,7 @@ import requests
 from dbt.cli.main import dbtRunner, dbtRunnerResult
 
 
-class DuplicatedRowsException(BaseException):
+class DuplicatedRowsException(Exception):
     def __init__(self, msg):
         super().__init__(msg)
 
