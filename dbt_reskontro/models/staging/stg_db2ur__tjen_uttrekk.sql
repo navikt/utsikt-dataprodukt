@@ -1,4 +1,4 @@
 select
-    trim(kode_uttrekk) as kode_uttrekk,
-    trim(beskrivelse) as kode_uttrekk_beskrivelse
+    trim(kode_uttrekk) as uttrekk_kode,
+    trim(beskrivelse) as uttrekk_kode_beskrivelse
 from {{ source('UR', 'v_tjen_uttrekk') }}

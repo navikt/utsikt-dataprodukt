@@ -43,7 +43,7 @@ ref_stg_db2ur__kontoplan as (
         underkonto_nr,
         hovedkonto_navn,
         underkonto_navn,
-        kode_uttrekk
+        uttrekk_kode
     from {{ ref('stg_db2ur__kontoplan') }}
     where lopenr = 9999
 ),
@@ -58,8 +58,8 @@ ref_stg_db2ur__oppdragskode as (
 
 ref_stg_db2ur__tjen_uttrekk as (
     select
-        kode_uttrekk,
-        kode_uttrekk_beskrivelse
+        uttrekk_kode,
+        uttrekk_kode_beskrivelse
     from {{ ref('stg_db2ur__tjen_uttrekk') }}
 ),
 
@@ -68,8 +68,8 @@ join_kontoplan_oppdragskode as (
         ref_stg_db2ur__saldo_detalj.*,
         ref_stg_db2ur__kontoplan.hovedkonto_navn,
         ref_stg_db2ur__kontoplan.underkonto_navn,
-        ref_stg_db2ur__kontoplan.kode_uttrekk,
-        ref_stg_db2ur__tjen_uttrekk.kode_uttrekk_beskrivelse,
+        ref_stg_db2ur__kontoplan.uttrekk_kode,
+        ref_stg_db2ur__tjen_uttrekk.uttrekk_kode_beskrivelse,
         ref_stg_db2ur__oppdragskode.oppdrag_kode,
         ref_stg_db2ur__oppdragskode.oppdrag_navn
     from ref_stg_db2ur__saldo_detalj
@@ -82,7 +82,7 @@ join_kontoplan_oppdragskode as (
             ref_stg_db2ur__saldo_detalj.oppdrag_nr = ref_stg_db2ur__oppdragskode.oppdrag_nr
     left join ref_stg_db2ur__tjen_uttrekk
         on
-            ref_stg_db2ur__kontoplan.kode_uttrekk = ref_stg_db2ur__tjen_uttrekk.kode_uttrekk
+            ref_stg_db2ur__kontoplan.uttrekk_kode = ref_stg_db2ur__tjen_uttrekk.uttrekk_kode
 ),
 
 lage_primary_key as (
@@ -104,7 +104,7 @@ final as (
         oppdrag_nr,
         oppdrag_kode,
         oppdrag_navn,
-        kode_uttrekk_beskrivelse,
+        uttrekk_kode_beskrivelse,
         antall_mottakere,
         sum_debet,
         sum_kredit,
