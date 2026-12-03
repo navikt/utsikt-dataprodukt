@@ -6,7 +6,7 @@ select
     bevilgningskonto,
     hovedkonto_navn,
     underkonto_navn_nb as underkonto_navn,
-    kode_uttrekk,
+    trim(kode_uttrekk) as kode_uttrekk,
     ray_fom,
     lopenr
 from {{ source('UR', 'v_kontoplan') }}
