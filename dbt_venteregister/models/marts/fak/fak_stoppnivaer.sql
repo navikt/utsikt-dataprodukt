@@ -83,6 +83,7 @@ join_med_beregnet_dato_og_faggruppe as (
         ref_stg_db2os__stoppnivaer.*,
         ref_int_fagomrader_med_tilhorende_faggrupper.fagomrade_navn,
         ref_int_fagomrader_med_tilhorende_faggrupper.faggruppe_navn,
+        ref_int_fagomrader_med_tilhorende_faggrupper.resk_oppdrag_kode,
         ref_stg_db2os__beregninger.beregnet_dato,
         summer_belop.belop_brutto
     from ref_stg_db2os__stoppnivaer
