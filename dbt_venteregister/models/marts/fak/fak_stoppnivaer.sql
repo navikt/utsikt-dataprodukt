@@ -45,7 +45,8 @@ ref_int_fagomrader_med_tilhorende_faggrupper as (
     select
         fagomrade_kode,
         fagomrade_navn,
-        faggruppe_navn
+        faggruppe_navn,
+        resk_oppdrag_kode
     from {{ ref('int_fagomrader_med_tilhorende_faggrupper') }}
 ),
 
@@ -142,6 +143,7 @@ final as (
         overfores_dato,
         fagomrade_navn,
         faggruppe_navn,
+        resk_oppdrag_kode,
         beregnet_dato,
         belop_brutto,
         lastet_tid_kilde,

@@ -21,7 +21,8 @@ ref_int_manuelle_posteringer_flagg as (
 ref_stg_db2os__faggrupper as (
     select
         faggruppe_kode,
-        faggruppe_navn
+        faggruppe_navn,
+        resk_oppdrag_kode
     from {{ ref('stg_db2os__faggrupper') }}
 ),
 
@@ -47,7 +48,8 @@ join_omrade_gruppe as (
         join_manuelle_posteringer.ytelse,
         join_manuelle_posteringer.manuell_postering_flagg,
         ref_stg_db2os__faggrupper.faggruppe_kode,
-        ref_stg_db2os__faggrupper.faggruppe_navn
+        ref_stg_db2os__faggrupper.faggruppe_navn,
+        ref_stg_db2os__faggrupper.resk_oppdrag_kode
     from join_manuelle_posteringer
     left join
         ref_stg_db2os__faggrupper
@@ -62,6 +64,7 @@ final as (
         fagomrade_navn,
         faggruppe_kode,
         faggruppe_navn,
+        resk_oppdrag_kode,
         ytelse,
         manuell_postering_flagg
     from join_omrade_gruppe
