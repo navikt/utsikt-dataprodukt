@@ -45,7 +45,8 @@ ref_int_fagomrader_med_tilhorende_faggrupper as (
     select
         fagomrade_kode,
         fagomrade_navn,
-        faggruppe_navn
+        faggruppe_navn,
+        resk_oppdrag_kode
     from {{ ref('int_fagomrader_med_tilhorende_faggrupper') }}
 ),
 
@@ -82,6 +83,7 @@ join_med_beregnet_dato_og_faggruppe as (
         ref_stg_db2os__stoppnivaer.*,
         ref_int_fagomrader_med_tilhorende_faggrupper.fagomrade_navn,
         ref_int_fagomrader_med_tilhorende_faggrupper.faggruppe_navn,
+        ref_int_fagomrader_med_tilhorende_faggrupper.resk_oppdrag_kode,
         ref_stg_db2os__beregninger.beregnet_dato,
         summer_belop.belop_brutto
     from ref_stg_db2os__stoppnivaer
@@ -142,6 +144,7 @@ final as (
         overfores_dato,
         fagomrade_navn,
         faggruppe_navn,
+        resk_oppdrag_kode,
         beregnet_dato,
         belop_brutto,
         lastet_tid_kilde,

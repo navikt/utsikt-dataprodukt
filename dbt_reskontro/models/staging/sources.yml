@@ -9,3 +9,9 @@ sources:
           - name: v_saldo_avregn
           - name: v_saldo_detalj
           - name: v_tjen_uttrekk
+    - name: venteregister_agg
+      description: Aggregerte tabeller fra venteregister
+      database:
+      schema: venteregister_agg
+      tables:
+          - name: agg_belop_per_oppdrag_kode_dag
